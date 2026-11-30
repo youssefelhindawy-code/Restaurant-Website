@@ -1,32 +1,17 @@
-const orderButton = document.getElementById("orderButton");
-
-orderButton.addEventListener("click", () => {
-  window.location.href = "Menu_page/Menu.html";
-});
-
 function updateCartCount() {
   const cartCount = document.getElementById("cartCount");
+  if (!cartCount) return;
 
   try {
-    const cartItems = JSON.parse(localStorage.getItem("cartItems") || "[]");
-    const itemCount = Array.isArray(cartItems)
-      ? cartItems.reduce(
-          (total, item) =>
-            total +
-            (Number.isFinite(item.quantity) && item.quantity > 0
-              ? item.quantity
-              : 0),
-          0,
-        )
+    const items = JSON.parse(localStorage.getItem("cart") || "[]");
+    const count = Array.isArray(items)
+      ? items.reduce((total, item) => total + (Number(item.quantity) || 0), 0)
       : 0;
-
-    cartCount.textContent = String(itemCount);
-    cartCount.setAttribute(
-      "aria-label",
-      `${itemCount} ${itemCount === 1 ? "item" : "items"} in cart`,
-    );
+    cartCount.textContent = String(count);
+    cartCount.setAttribute("aria-label", count + " items in cart");
   } catch (error) {
-    console.error("Could not read cart items from local storage.", error);
+    cartCount.textContent = "0";
+    console.error("Could not read cart.", error);
   }
 }
 
