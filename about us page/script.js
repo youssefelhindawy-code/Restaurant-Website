@@ -1,27 +1,19 @@
-let form = document.getElementById("contactForm");
+const form = document.getElementById("contactForm");
 
-form.addEventListener("submit", function(event) {
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const message = document.getElementById("message").value.trim();
+  const result = document.getElementById("result");
 
-    event.preventDefault();
+  if (!name || !email || !message) {
+    result.textContent = "Please fill in all fields.";
+    return;
+  }
 
-    let name = document.getElementById("name").value.trim();
-    let email = document.getElementById("email").value.trim();
-    let message = document.getElementById("message").value.trim();
-
-    let result = document.getElementById("result");
-
-    if (name === "" || email === "" || message === "") {
-        result.innerHTML = "Please fill in all fields";
-        return;
-    }
-
-    if (!email.includes("@") || !email.includes(".")) {
-        result.innerHTML = "Please enter a valid email";
-        return;
-    }
-
-    result.innerHTML = "Your message has been sent successfully!";
-
-    form.reset();
-
+  const subject = encodeURIComponent("Message from " + name + " - Fire & Crust");
+  const body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\n" + message);
+  result.textContent = "Your email app will open so you can send the message.";
+  window.location.href = "mailto:contact@fireandcrust.example?subject=" + subject + "&body=" + body;
 });
