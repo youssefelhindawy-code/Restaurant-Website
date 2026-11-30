@@ -1,194 +1,6 @@
-const CART_STORAGE_KEY = "cartItems";
+const CART_STORAGE_KEY = "cart";
+let cartItems = loadCartItems();
 
-// Cart items data
-const DefaultCartItems = [
-  {
-    id: 1,
-    image:
-      "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80",
-    name: "Classic Beef Burger",
-    basePrice: 120.0,
-    quantity: 2,
-    size: "Large",
-    addons: [
-      {
-        AddonId: 101,
-        name: "Extra Cheddar Cheese",
-        price: 15.0,
-        quantity: 1,
-      },
-      {
-        AddonId: 102,
-        name: "Smoked Beef Bacon",
-        price: 25.0,
-        quantity: 1,
-      },
-    ],
-  },
-  {
-    id: 2,
-    image:
-      "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=80",
-    name: "Margherita Pizza",
-    basePrice: 110.0,
-    quantity: 1,
-    size: "Medium",
-    addons: [
-      {
-        AddonId: 103,
-        name: "Stuffed Crust",
-        price: 30.0,
-        quantity: 1,
-      },
-    ],
-  },
-  {
-    id: 3,
-    image:
-      "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&q=80",
-    name: "Chicken Ranch Pizza",
-    basePrice: 165.0,
-    quantity: 1,
-    size: "Large",
-    addons: [
-      {
-        AddonId: 104,
-        name: "Jalapeno Slices",
-        price: 10.0,
-        quantity: 2,
-      },
-      {
-        AddonId: 105,
-        name: "Extra Ranch Drizzle",
-        price: 12.0,
-        quantity: 1,
-      },
-    ],
-  },
-  {
-    id: 4,
-    image:
-      "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=400&q=80",
-    name: "Crispy Chicken Sandwich",
-    basePrice: 95.0,
-    quantity: 3,
-    size: "Regular",
-    addons: [],
-  },
-  {
-    id: 5,
-    image:
-      "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?w=400&q=80",
-    name: "Chicken Fettuccine Alfredo",
-    basePrice: 140.0,
-    quantity: 1,
-    size: "Medium",
-    addons: [
-      {
-        AddonId: 106,
-        name: "Grilled Mushrooms",
-        price: 18.0,
-        quantity: 1,
-      },
-    ],
-  },
-  {
-    id: 6,
-    image:
-      "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&q=80",
-    name: "Loaded Cheese Fries",
-    basePrice: 55.0,
-    quantity: 2,
-    size: "Large",
-    addons: [
-      {
-        AddonId: 107,
-        name: "Crispy Onions",
-        price: 8.0,
-        quantity: 1,
-      },
-      {
-        AddonId: 108,
-        name: "BBQ Sauce",
-        price: 10.0,
-        quantity: 1,
-      },
-    ],
-  },
-  {
-    id: 7,
-    image:
-      "https://images.unsplash.com/photo-1550304943-4f24f54ddde9?w=400&q=80",
-    name: "Chicken Caesar Salad",
-    basePrice: 85.0,
-    quantity: 1,
-    size: "Regular",
-    addons: [
-      {
-        AddonId: 109,
-        name: "Extra Parmesan",
-        price: 15.0,
-        quantity: 1,
-      },
-    ],
-  },
-  {
-    id: 8,
-    image:
-      "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=400&q=80",
-    name: "BBQ Chicken Wings",
-    basePrice: 90.0,
-    quantity: 2,
-    size: "12 Pcs",
-    addons: [],
-  },
-  {
-    id: 9,
-    image:
-      "https://images.unsplash.com/photo-1624353365286-3f8d62daad51?w=400&q=80",
-    name: "Chocolate Lava Cake",
-    basePrice: 65.0,
-    quantity: 2,
-    size: "Regular",
-    addons: [
-      {
-        AddonId: 110,
-        name: "Vanilla Ice Cream Scoop",
-        price: 20.0,
-        quantity: 1,
-      },
-    ],
-  },
-  {
-    id: 10,
-    image:
-      "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=400&q=80",
-    name: "Fresh Strawberry Mojito",
-    basePrice: 45.0,
-    quantity: 1,
-    size: "Large",
-    addons: [],
-  },
-];
-
-function loadCartItems() {
-  const storedCartItems = localStorage.getItem(CART_STORAGE_KEY);
-  if (storedCartItems === null) return [...DefaultCartItems];
-
-  try {
-    return JSON.parse(storedCartItems);
-  } catch {
-    return [];
-  }
-}
-
-function saveCartItems() {
-  localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(CartItems));
-}
-
-const CartItems = loadCartItems();
-
-// Cached DOM elements
 const cartItemsList = document.getElementById("cart-items-list");
 const totalItemsElement = document.getElementById("total-items");
 const totalPriceElement = document.getElementById("total-price");
@@ -196,188 +8,111 @@ const summaryItemsDropdown = document.getElementById("summary-items-dropdown");
 const summaryItemsToggle = document.getElementById("summary-items-toggle");
 const checkoutButton = document.getElementById("checkout-button");
 
-// Calculation and rendering functions
+function loadCartItems() {
+  try {
+    const items = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]");
+    return Array.isArray(items) ? items : [];
+  } catch {
+    return [];
+  }
+}
 
-// Calculates the total price for one cart item.
+function saveCartItems() {
+  localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
+}
+
 function calculateItemTotal(item) {
-  return (
-    item.basePrice * item.quantity +
-    item.addons.reduce((sum, addon) => sum + addon.price * addon.quantity, 0)
-  );
+  return Number(item.price) * Number(item.quantity);
 }
 
-// Creates the addon list markup for a cart item.
-function createAddonsMarkup(addons) {
-  if (addons.length === 0) return "";
-
-  return `
-    <ul class="addons-list">
-      ${addons
-        .map(
-          (addon) =>
-            `<li>${addon.name} - $${addon.price.toFixed(
-              2,
-            )} x ${addon.quantity}</li>`,
-        )
-        .join("")}
-    </ul>
-  `;
-}
-
-// Creates one item row for the cart summary dropdown.
-function createSummaryItem(item) {
-  const summaryItem = document.createElement("li");
-  summaryItem.innerHTML = `
-    <span>${item.name} (${item.quantity})</span>
-    <span>$${item.basePrice.toFixed(2)}</span>
-  `;
-  return summaryItem;
-}
-
-// Creates one visible cart item row.
-function createCartItem(item, itemTotalPrice) {
-  const listItem = document.createElement("li");
-  listItem.className = "cart-item";
-
-  listItem.innerHTML = `
-    <img src="${item.image}" alt="${item.name}" class="cart-item-image" />
+function createCartItem(item) {
+  const row = document.createElement("li");
+  row.className = "cart-item";
+  row.innerHTML = `
+    <img src="${item.image}" alt="${item.name}" class="cart-item-image">
     <div class="cart-item-details">
       <h3>${item.name}</h3>
-      <p class="item-secondary">Size: ${item.size}</p>
-      <p class="item-secondary">Base Price: $${item.basePrice.toFixed(2)}</p>
-      ${createAddonsMarkup(item.addons)}
-      <p class="item-total">Total Price: $${itemTotalPrice.toFixed(2)}</p>
+      <p class="item-secondary">${item.cat || "Menu item"}</p>
+      <p class="item-secondary">Price: ${Number(item.price).toFixed(2)} EGP</p>
+      <p class="item-total">Total: ${calculateItemTotal(item).toFixed(2)} EGP</p>
     </div>
     <div class="cart-item-actions">
-      <button
-        class="remove-item-button"
-        data-id="${item.id}"
-        type="button"
-        aria-label="Remove ${item.name}"
-      >Remove</button>
+      <button class="remove-item-button" data-id="${item.id}" type="button">Remove</button>
       <div class="quantity-controls">
-        <button class="minus-item-button" data-id="${item.id}" type="button">-</button>
-        <input
-          type="number"
-          class="quantity-input"
-          data-id="${item.id}"
-          value="${item.quantity}"
-          min="1"
-          aria-label="Quantity for ${item.name}"
-        />
-        <button class="plus-item-button" data-id="${item.id}" type="button">+</button>
+        <button class="minus-item-button" data-id="${item.id}" type="button" aria-label="Decrease quantity">-</button>
+        <input class="quantity-input" data-id="${item.id}" type="number" min="1" value="${item.quantity}" aria-label="Quantity">
+        <button class="plus-item-button" data-id="${item.id}" type="button" aria-label="Increase quantity">+</button>
       </div>
-    </div>
-  `;
-
-  return listItem;
+    </div>`;
+  return row;
 }
 
-// Renders the message shown when the cart is empty.
-function renderEmptyCartMessage() {
-  const emptyMessage = document.createElement("li");
-  emptyMessage.className = "empty-cart-message";
-  emptyMessage.textContent = "Your cart is empty.";
-  cartItemsList.appendChild(emptyMessage);
-}
-
-// Clears and rebuilds the cart and summary.
 function render() {
   cartItemsList.innerHTML = "";
   summaryItemsDropdown.innerHTML = "";
-
   let totalItems = 0;
   let totalPrice = 0;
 
-  if (CartItems.length === 0) {
-    renderEmptyCartMessage();
+  if (cartItems.length === 0) {
+    const empty = document.createElement("li");
+    empty.className = "empty-cart-message";
+    empty.textContent = "Your cart is empty. Go to the menu to add something delicious.";
+    cartItemsList.appendChild(empty);
   }
 
-  CartItems.forEach((item) => {
-    const itemTotalPrice = calculateItemTotal(item);
-
+  cartItems.forEach(item => {
+    item.quantity = Math.max(1, Number(item.quantity) || 1);
     totalItems += item.quantity;
-    totalPrice += itemTotalPrice;
+    totalPrice += calculateItemTotal(item);
+    cartItemsList.appendChild(createCartItem(item));
 
-    summaryItemsDropdown.appendChild(createSummaryItem(item));
-    cartItemsList.appendChild(createCartItem(item, itemTotalPrice));
+    const summaryRow = document.createElement("li");
+    summaryRow.innerHTML = `<span>${item.name} (×${item.quantity})</span><span>${calculateItemTotal(item).toFixed(2)} EGP</span>`;
+    summaryItemsDropdown.appendChild(summaryRow);
   });
 
-  totalItemsElement.textContent = totalItems;
+  totalItemsElement.textContent = String(totalItems);
   totalPriceElement.textContent = totalPrice.toFixed(2);
+  checkoutButton.disabled = cartItems.length === 0;
 }
 
-// Event handler functions
-
-// Finds the cart item index for an element with a data-id value.
-function findItemIndexFromTarget(target) {
-  const itemId = target.closest("[data-id]");
-  if (!itemId) return -1;
-
-  const id = Number(itemId.dataset.id);
-  return CartItems.findIndex((item) => item.id === id);
-}
-
-// Handles quantity and removal button clicks.
-function handleCartClick(event) {
-  const target = event.target;
-  const itemIndex = findItemIndexFromTarget(target);
-  if (itemIndex === -1) return;
-
-  if (target.classList.contains("plus-item-button")) {
-    CartItems[itemIndex].quantity += 1;
-    saveCartItems();
-    render();
-  } else if (target.classList.contains("minus-item-button")) {
-    CartItems[itemIndex].quantity = Math.max(
-      1,
-      CartItems[itemIndex].quantity - 1,
-    );
-    saveCartItems();
-    render();
-  } else if (target.classList.contains("remove-item-button")) {
-    CartItems.splice(itemIndex, 1);
-    saveCartItems();
-    render();
-  }
-}
-
-// Handles direct quantity input changes.
-function handleQuantityChange(event) {
-  const target = event.target;
-
-  if (!target.classList.contains("quantity-input")) return;
-
-  const itemIndex = findItemIndexFromTarget(target);
-  if (itemIndex === -1) return;
-
-  const quantity = parseInt(target.value, 10);
-  if (!isNaN(quantity) && quantity >= 1) {
-    CartItems[itemIndex].quantity = quantity;
-    saveCartItems();
-    render();
+function updateItem(id, action, value) {
+  const item = cartItems.find(product => product.id === id);
+  if (!item) return;
+  if (action === "remove") {
+    cartItems = cartItems.filter(product => product.id !== id);
+  } else if (action === "set") {
+    item.quantity = Math.max(1, Number(value) || 1);
   } else {
-    target.value = CartItems[itemIndex].quantity;
+    item.quantity = Math.max(1, item.quantity + action);
   }
+  saveCartItems();
+  render();
 }
 
-// Toggles the item reminder list in the order summary.
-function toggleSummaryItems() {
-  const isExpanded =
-    summaryItemsToggle.getAttribute("aria-expanded") === "true";
-  summaryItemsToggle.setAttribute(
-    "aria-expanded",
-    isExpanded ? "false" : "true",
-  );
-  summaryItemsDropdown.hidden = isExpanded;
-}
+cartItemsList.addEventListener("click", event => {
+  const button = event.target.closest("[data-id]");
+  if (!button) return;
+  const id = Number(button.dataset.id);
+  if (button.classList.contains("plus-item-button")) updateItem(id, 1);
+  if (button.classList.contains("minus-item-button")) updateItem(id, -1);
+  if (button.classList.contains("remove-item-button")) updateItem(id, "remove");
+});
 
-// Event listeners
-document.addEventListener("DOMContentLoaded", render);
-cartItemsList.addEventListener("click", handleCartClick);
-cartItemsList.addEventListener("change", handleQuantityChange);
-summaryItemsToggle.addEventListener("click", toggleSummaryItems);
+cartItemsList.addEventListener("change", event => {
+  if (!event.target.classList.contains("quantity-input")) return;
+  updateItem(Number(event.target.dataset.id), "set", event.target.value);
+});
+
+summaryItemsToggle.addEventListener("click", () => {
+  const expanded = summaryItemsToggle.getAttribute("aria-expanded") === "true";
+  summaryItemsToggle.setAttribute("aria-expanded", String(!expanded));
+  summaryItemsDropdown.hidden = expanded;
+});
 
 checkoutButton.addEventListener("click", () => {
-  // TODO: Implement checkout action
+  if (cartItems.length === 0) return;
+  alert("Your order is ready. Online payment and order submission are not connected yet.");
 });
+
+render();
