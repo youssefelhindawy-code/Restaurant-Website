@@ -1,63 +1,32 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <!-- Document metadata and page resources -->
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Shopping Cart</title>
-    <link rel="stylesheet" href="Cart.css" />
-  </head>
-  <body id="cart-page">
-    <!-- Page masthead -->
-    <header>
-      <div class="header-mark" aria-hidden="true">B</div>
-      <div class="header-text">
-        <h1>Your order</h1>
-        <p>Review what’s coming to the table.</p>
-      </div>
-    </header>
-
-    <!-- Cart items and order summary -->
-    <main id="cart-layout">
-      <section id="cart-items">
-        <div id="cart-items-header">
-          <h2>From the kitchen</h2>
-        </div>
-
-        <ul id="cart-items-list"></ul>
-      </section>
-
-      <section id="cart-summary">
-        <div class="summary-heading">
-          <p>Final check</p>
-          <h2>Order summary</h2>
-        </div>
-        <p class="summary-items-line">
-          <span>Dishes</span>
-          <span class="summary-items-value">
-            <span id="total-items">0</span>
-            <button
-              id="summary-items-toggle"
-              type="button"
-              aria-label="Toggle item reminder list"
-              aria-expanded="false"
-            ><span aria-hidden="true">⌄</span></button>
-          </span>
-        </p>
-        <ul id="summary-items-dropdown" hidden></ul>
-        <p class="summary-price-line">
-          <span>To pay</span>
-          <span class="summary-total">$<span id="total-price">0.00</span></span>
-        </p>
-        <p class="summary-note">Tax and delivery are calculated at checkout.</p>
-        <button id="checkout-button">Checkout</button>
-      </section>
-    </main>
-
-    <!-- Page footer -->
-    <footer>
-      <p>&copy; 2026 Shopping Cart. All rights reserved.</p>
-    </footer>
-    <script src="Cart.js"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart | Fire &amp; Crust</title>
+  <link rel="stylesheet" href="Cart.css">
+</head>
+<body id="cart-page">
+  <header>
+    <a class="header-mark" href="../Home_page/Home.html" aria-label="Fire and Crust home">F</a>
+    <div class="header-text"><h1>Your order</h1><p>Review what’s coming to the table.</p></div>
+    <nav><a href="../Home_page/Home.html">Home</a> <a href="../menu_page/index.html">Menu</a></nav>
+  </header>
+  <main id="cart-layout">
+    <section id="cart-items">
+      <div id="cart-items-header"><h2>From the kitchen</h2></div>
+      <ul id="cart-items-list"></ul>
+    </section>
+    <section id="cart-summary">
+      <div class="summary-heading"><p>Final check</p><h2>Order summary</h2></div>
+      <p class="summary-items-line"><span>Dishes</span><span class="summary-items-value"><span id="total-items">0</span><button id="summary-items-toggle" type="button" aria-label="Toggle item reminder list" aria-expanded="false"><span aria-hidden="true">⌄</span></button></span></p>
+      <ul id="summary-items-dropdown" hidden></ul>
+      <p class="summary-price-line"><span>To pay</span><span class="summary-total"><span id="total-price">0</span> EGP</span></p>
+      <p class="summary-note">Delivery fees, if any, are not included.</p>
+      <button id="checkout-button" type="button">Checkout</button>
+    </section>
+  </main>
+  <footer><p>&copy; 2026 Fire &amp; Crust. All rights reserved.</p></footer>
+  <script src="Cart.js"></script>
+</body>
 </html>
