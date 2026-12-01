@@ -1,0 +1,53 @@
+:root {
+  --primary: #c94f32;
+  --primary-hover: #a83e27;
+  --accent: #d9b66f;
+  --bg-main: #f3eee4;
+  --bg-card: #fffdf8;
+  --bg-dark: #1d1a17;
+  --text-main: #1d1a17;
+  --text-muted: #746f67;
+  --border-color: #d9d0c1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; display: flex; flex-direction: column; background: var(--bg-main); color: var(--text-main); font-family: "DM Sans", sans-serif; }
+a { color: inherit; text-decoration: none; }
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px max(6vw, 24px); min-height: 82px; border-bottom: 1px solid var(--border-color); background: var(--bg-main); }
+.brand { display: flex; align-items: center; gap: 11px; font-family: "Fraunces", serif; font-size: 1.3rem; font-weight: 700; }
+.brand-badge { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--primary); color: white; }
+.brand > span:last-child > span { color: var(--primary); }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(14px, 2.5vw, 32px); }
+nav a { font-size: .95rem; font-weight: 600; }
+nav a:hover, nav a[aria-current="page"] { color: var(--primary); }
+main { width: min(1120px, 88%); flex: 1; margin: 0 auto; padding: 54px 0 76px; }
+.page-heading { max-width: 680px; margin: 0 auto 38px; text-align: center; }
+.eyebrow { color: var(--primary); font-size: .88rem; font-weight: 700; }
+.page-heading h1 { margin: 9px 0 12px; font-family: "Fraunces", serif; font-size: clamp(2.6rem, 5vw, 3.8rem); font-weight: 600; }
+.page-heading > p:last-child { color: var(--text-muted); line-height: 1.7; }
+.reservation-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(250px, .8fr); gap: 26px; align-items: start; }
+.reservation-card, .visit-info { padding: clamp(22px, 4vw, 38px); border: 1px solid var(--border-color); background: var(--bg-card); }
+.form-heading { margin-bottom: 26px; }
+.form-heading h2, .visit-info h2 { margin: 8px 0; font-family: "Fraunces", serif; font-size: 1.8rem; }
+.form-heading > p:last-child, .visit-info > p:not(.eyebrow) { color: var(--text-muted); font-size: .92rem; line-height: 1.7; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 19px 16px; }
+.form-field { display: flex; flex-direction: column; gap: 8px; }
+.form-field label { font-size: .9rem; font-weight: 700; }
+.form-field input, .form-field select, .form-field textarea { width: 100%; min-height: 48px; padding: 12px 13px; border: 1px solid var(--border-color); border-radius: 3px; outline: none; background: white; color: var(--text-main); font: inherit; }
+.form-field textarea { min-height: 112px; resize: vertical; }
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--primary); }
+.full-width { grid-column: 1 / -1; }
+.submit-button { width: 100%; min-height: 52px; margin-top: 22px; border: 0; border-radius: 3px; background: var(--primary); color: white; cursor: pointer; font: inherit; font-weight: 700; }
+.submit-button:hover { background: var(--primary-hover); }
+.form-message { min-height: 24px; margin-top: 14px; color: #287447; font-size: .92rem; line-height: 1.5; }
+.form-message.error { color: var(--primary); }
+.visit-info { background: var(--bg-dark); color: var(--bg-card); }
+.visit-info h2 { font-size: 1.9rem; }
+.visit-info > p:not(.eyebrow) { color: #d9d0c1; }
+.info-item { display: flex; flex-direction: column; gap: 5px; margin-top: 25px; padding-top: 20px; border-top: 1px solid #514a43; }
+.info-label { color: var(--accent); font-size: .82rem; font-weight: 700; }
+.info-item strong { font-family: "Fraunces", serif; font-size: 1.15rem; }
+.info-item > span:last-child { color: #d9d0c1; font-size: .9rem; line-height: 1.6; }
+.info-note { margin-top: 26px; padding: 13px; background: #302a25; color: #e6d8bd; font-size: .82rem; line-height: 1.6; }
+.site-footer { display: flex; justify-content: space-between; gap: 16px; padding: 24px max(6vw, 24px); background: var(--bg-dark); color: white; font-size: .85rem; }
+@media (max-width: 760px) { .site-header { flex-wrap: wrap; padding: 12px 6%; } nav { gap: 14px; } nav a { font-size: .88rem; } .reservation-layout { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { main { padding-top: 38px; } .form-grid { grid-template-columns: 1fr; } .full-width { grid-column: auto; } .site-footer { flex-direction: column; text-align: center; } }
