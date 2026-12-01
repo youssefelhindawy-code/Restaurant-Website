@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reserve your table at Fire & Crust.">
+  <title>Reservation | Fire &amp; Crust</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="reservation.css">
+  <script src="reservation.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../Home_page/Home.html">
+      <span class="brand-badge">F</span>
+      <span>Fire <span>&amp;</span> Crust</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="../Home_page/Home.html">Home</a>
+      <a href="../menu_page/index.html">Menu</a>
+      <a href="../Cart_Page/Cart.html">Cart</a>
+      <a href="reservation.html" aria-current="page">Reservation</a>
+      <a href="../about%20us%20page/index.html">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-heading">
+      <p class="eyebrow">Save your seat</p>
+      <h1>Book a Table</h1>
+      <p>Make it a meal to remember. Choose your date and time, and we’ll get your table ready.</p>
+    </section>
+
+    <section class="reservation-layout">
+      <div class="reservation-card">
+        <div class="form-heading">
+          <p class="eyebrow">Your visit</p>
+          <h2>Reservation Details</h2>
+          <p>Fields marked with * are required.</p>
+        </div>
+
+        <form id="reservationForm">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="fullName">Full Name *</label>
+              <input type="text" id="fullName" name="fullName" placeholder="Enter your name" autocomplete="name" required>
+            </div>
+            <div class="form-field">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" placeholder="e.g. 01XXXXXXXXX" autocomplete="tel" pattern="[0-9+() -]{8,20}" required>
+            </div>
+            <div class="form-field">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email">
+            </div>
+            <div class="form-field">
+              <label for="guests">Number of Guests *</label>
+              <select id="guests" name="guests" required>
+                <option value="" selected disabled>Select guests</option>
+                <option value="1">1 Guest</option>
+                <option value="2">2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5 Guests</option>
+                <option value="6">6 Guests</option>
+                <option value="7">7 Guests</option>
+                <option value="8">8 Guests</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="date">Reservation Date *</label>
+              <input type="date" id="date" name="date" required>
+            </div>
+            <div class="form-field">
+              <label for="time">Reservation Time *</label>
+              <select id="time" name="time" required>
+                <option value="" selected disabled>Select a time</option>
+                <option value="11:00">11:00 AM</option>
+                <option value="12:00">12:00 PM</option>
+                <option value="13:00">1:00 PM</option>
+                <option value="14:00">2:00 PM</option>
+                <option value="15:00">3:00 PM</option>
+                <option value="16:00">4:00 PM</option>
+                <option value="17:00">5:00 PM</option>
+                <option value="18:00">6:00 PM</option>
+                <option value="19:00">7:00 PM</option>
+                <option value="20:00">8:00 PM</option>
+                <option value="21:00">9:00 PM</option>
+              </select>
+            </div>
+            <div class="form-field full-width">
+              <label for="requests">Special Requests</label>
+              <textarea id="requests" name="requests" rows="4" placeholder="Anything we should know? (optional)"></textarea>
+            </div>
+          </div>
+          <button class="submit-button" type="submit">Confirm Reservation</button>
+          <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <aside class="visit-info">
+        <p class="eyebrow">Good to know</p>
+        <h2>We’ll save you a seat.</h2>
+        <p>We’re looking forward to welcoming you. Please arrive on time so you can enjoy every moment.</p>
+        <div class="info-item">
+          <span class="info-label">Opening Hours</span>
+          <strong>Every day</strong>
+          <span>11:00 AM – 10:00 PM</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Reservation Tips</span>
+          <strong>Planning for a big group?</strong>
+          <span>For groups larger than 8, please contact the restaurant directly.</span>
+        </div>
+        <div class="info-note">Your reservation request is a demo and will be confirmed on this page only.</div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Good food. Big flavor. No fuss.</p>
+    <p>&copy; 2026 Fire &amp; Crust. All rights reserved.</p>
+  </footer>
+</body>
+</html>
